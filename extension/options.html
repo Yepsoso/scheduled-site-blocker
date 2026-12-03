@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时段拦截</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>时段拦截</h1>
+      <p class="lede">添加网站，再设定每周重复的时间段。到点后，这些网站打不开。</p>
+      <p id="status" class="status-live" role="status" aria-live="polite"></p>
+    </header>
+
+    <section class="card" aria-labelledby="switch-title">
+      <h2 id="switch-title">总开关</h2>
+      <form id="switch-form">
+        <div class="field">
+          <label for="enabled">启用拦截</label>
+          <input id="enabled" name="enabled" type="checkbox">
+          <span class="hint">关掉后立即停止拦截，名单和时间段都会保留。</span>
+        </div>
+        <fieldset>
+          <legend>拦截方式</legend>
+          <div class="choice-row">
+            <label for="mode-schedule"><input id="mode-schedule" type="radio" name="mode" value="schedule"> 只在时间段内拦截</label>
+            <label for="mode-always"><input id="mode-always" type="radio" name="mode" value="always"> 全天拦截</label>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="site-title">
+      <h2 id="site-title">网站</h2>
+      <form id="site-form" aria-labelledby="site-title">
+        <div class="field">
+          <label for="site">域名或网址</label>
+          <div class="row">
+            <input id="site" name="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="site-help site-error" required>
+            <button type="submit">添加网站</button>
+          </div>
+          <span id="site-help" class="hint">会拦截整个域名和子域名。youtube.com 包含 www 和 m。</span>
+          <span id="site-error" class="error" role="alert"></span>
+        </div>
+      </form>
+      <ul id="sites" class="list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="period-title">
+      <h2 id="period-title">时间段</h2>
+      <p class="hint">按电脑本地时间，每周重复。结束时间早于开始时间时，会算到第二天凌晨，例如 22:00–07:00。</p>
+      <form id="period-form" aria-labelledby="period-title">
+        <div class="field">
+          <label for="period-name">名称</label>
+          <input id="period-name" name="name" type="text" maxlength="40" autocomplete="off" placeholder="例如上午工作">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="start">开始</label>
+            <input id="start" name="start" type="time" required value="09:00">
+          </div>
+          <div class="field">
+            <label for="end">结束</label>
+            <input id="end" name="end" type="time" required value="12:00">
+          </div>
+        </div>
+        <fieldset class="days">
+          <legend>星期</legend>
+          <label><input type="checkbox" name="day" value="1" checked> 周一</label>
+          <label><input type="checkbox" name="day" value="2" checked> 周二</label>
+          <label><input type="checkbox" name="day" value="3" checked> 周三</label>
+          <label><input type="checkbox" name="day" value="4" checked> 周四</label>
+          <label><input type="checkbox" name="day" value="5" checked> 周五</label>
+          <label><input type="checkbox" name="day" value="6"> 周六</label>
+          <label><input type="checkbox" name="day" value="0"> 周日</label>
+        </fieldset>
+        <p id="period-error" class="error" role="alert"></p>
+        <button type="submit">添加时间段</button>
+      </form>
+      <ul id="periods" class="list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="bypass-title">
+      <h2 id="bypass-title">临时放行</h2>
+      <ul id="bypasses" class="list"></ul>
+      <p id="bypass-empty" class="hint">没有正在放行的网站。</p>
+    </section>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">删除这条？</h2>
+    <p id="confirm-body"></p>
+    <form method="dialog" class="dialog-actions">
+      <button class="secondary" value="cancel" autofocus>取消</button>
+      <button class="danger" value="delete">删除</button>
+    </form>
+  </dialog>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

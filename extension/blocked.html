@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>已拦截</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="blocked">
+    <section class="card">
+      <h1>这个网站现在打不开</h1>
+      <p id="reason" role="status" aria-live="polite"></p>
+      <p id="until" class="hint"></p>
+      <p><button id="close-tab" class="secondary" type="button">关闭这个标签</button></p>
+      <form id="continue-form" hidden>
+        <button type="submit">继续访问</button>
+      </form>
+      <form id="bypass-form">
+        <h2>临时放行</h2>
+        <p class="hint">输入下面的域名，确认你确实要先打开它。</p>
+        <fieldset>
+          <legend>放行多久</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="minutes" value="5" checked> 5 分钟</label>
+            <label><input type="radio" name="minutes" value="15"> 15 分钟</label>
+            <label><input type="radio" name="minutes" value="30"> 30 分钟</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="confirm-host">输入域名确认</label>
+          <input id="confirm-host" name="host" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="host-hint bypass-error" required>
+          <span id="host-hint" class="hint"></span>
+          <span id="bypass-error" class="error" role="alert"></span>
+        </div>
+        <button type="submit">确认放行</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

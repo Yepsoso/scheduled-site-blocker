@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时段拦截</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="popup">
+    <h1>时段拦截</h1>
+    <p id="status" class="status-live" role="status" aria-live="polite"></p>
+    <form id="site-form" aria-labelledby="add-label">
+      <div class="field">
+        <label id="add-label" for="site">添加网站</label>
+        <input id="site" name="site" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="site-error" required>
+        <span id="site-error" class="error" role="alert"></span>
+      </div>
+      <div class="row">
+        <button type="submit">添加</button>
+        <button id="open-options" class="secondary" type="button">设置时间段</button>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
